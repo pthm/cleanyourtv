@@ -469,6 +469,13 @@
          label, caption and glow colour, once you answer Show on the prompt. false: never look for cards or ask. -->
     <bool name="module_cards">true</bool>
 
+    <!-- Continue watching: a row of the apps' Watch Next posters between the clock and the grid, with the focused
+         poster blurred behind the page (ContinueRow). Needs READ_TV_LISTINGS (build-and-install grants it) and
+         INTERNET for the posters. Only apps that publish searchable Watch Next rows appear. -->
+    <bool name="continue_watching">true</bool>
+    <!-- Rows last watched longer ago than this many days are left out. -->
+    <integer name="continue_watching_days">60</integer>
+
     <!-- Reduced motion: for TVs whose GPU cannot keep up (MediaTek MT5895 on Android 10 is the known case).
          true keeps the GPU drawing path but calms the movement and draws far fewer frames: the highlight
          slides with no bounce and settles within 5 frames, every animation lasts 90 ms or less, names, top
