@@ -1,0 +1,42 @@
+# XGIMI XR14A projector (device kasol, product athenastd), Google TV 14, build UKN6.260116.134.
+# Same board and firmware as the Horizon 20 (XR13A): docs/devices/xgimi-xr13a.md.
+# Applied 2026-12-04 in three batches; every package here was enabled before.
+#
+# Apply:  TV_HOST=<projector ip> tools/disable.sh xr14a/debloat.txt
+# Undo:   TV_HOST=<projector ip> xr14a/restore.sh
+#
+# Left enabled on purpose:
+#   com.google.android.apps.tv.launcherx      Google's home. Netflix and Disney+ won't play an episode without it;
+#                                             the new launcher holds Home with stock_home_redirect instead.
+#   com.google.android.tungsten.setupwraith   owns the saved Wi-Fi network (disabling it drops Wi-Fi and ADB)
+#                                             and casting needs it.
+#   com.google.android.katniss                voice search
+#   com.google.android.apps.mediashell        Chromecast
+#   com.mediatek.tv.systemupdater             firmware updates
+#   com.xgimi.*                               keystone, focus, remote, picture. Never start xgimi.factoryservice
+#                                             or xgimi.minitvfactory.
+
+# Telemetry and store demo
+com.google.android.feedback
+com.xgimi.bugreportsender
+com.mediatek.tv.retaildemo
+com.android.tv.feedbackconsent
+com.google.android.partnersetup
+com.android.adservices.api
+
+# Calendar, contacts and dictionary providers: nothing on a projector uses them
+com.android.providers.calendar
+com.google.android.syncadapters.calendar
+com.android.providers.contacts
+com.android.providers.userdictionary
+
+# Apps the owner does not use. Delete a line (and re-enable, see README) to keep one.
+com.channel4.ondemand
+com.channel5.my5
+air.ITVMobilePlayer
+com.tubitv
+com.ntathome
+com.spotify.tv.android
+com.ionitech.airscreen
+com.google.android.youtube.tvmusic
+com.google.android.play.games
